@@ -1,0 +1,16 @@
+/*
+Theme Name: PodoMedic Landing Page
+Theme URI: https://podomedic.com.br
+Author: PodoMedic
+Description: Tema landing page para clínicas PodoMedic com configurações via Customizer do WordPress.
+Version: 1.0.0
+Text Domain: podomedic-theme
+*/
+
+<?php
+/**
+ * Impede acesso direto ao arquivo style.css
+ */
+if (!defined('ABSPATH')) {
+    exit;
+}
