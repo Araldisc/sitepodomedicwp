@@ -1333,8 +1333,19 @@ img {
 }
 
 .animate-on-scroll.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    visibility: visible !important;
+}
+
+/* Correção específica para iOS Safari - força renderização */
+@supports (-webkit-touch-callout: none) {
+    .animate-on-scroll.is-visible {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        visibility: visible !important;
+        display: block !important;
+    }
 }
 
 @keyframes pulse {

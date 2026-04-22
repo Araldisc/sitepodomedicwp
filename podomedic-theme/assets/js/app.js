@@ -89,10 +89,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ── ANIMAÇÃO NO SCROLL (Intersection Observer) ──
+    // Correção para iOS: garante que todos os elementos sejam visíveis
+    const allAnimatedElements = document.querySelectorAll('.animate-on-scroll');
+    
     if (isIOS || isSafari) {
-        // No iOS mostra tudo diretamente sem animação
-        document.querySelectorAll('.animate-on-scroll').forEach(function (element) {
+        // iOS/Safari: mostra tudo imediatamente sem animação
+        allAnimatedElements.forEach(function (element) {
             element.classList.add('is-visible');
+            element.style.opacity = '1';
+            element.style.visibility = 'visible';
         });
     } else {
         const observerOptions = {
@@ -110,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }, observerOptions);
 
-        document.querySelectorAll('.animate-on-scroll').forEach(function (element) {
+        allAnimatedElements.forEach(function (element) {
             observer.observe(element);
         });
     }
